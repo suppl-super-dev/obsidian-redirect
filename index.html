@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in Obsidian</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.45; padding: 32px; max-width: 680px; margin: auto; }
+    code { background: #f3f3f3; padding: 2px 5px; border-radius: 4px; word-break: break-all; }
+    a.button { display:inline-block; margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: #6f47ff; color: white; text-decoration: none; font-weight: 650; }
+  </style>
+</head>
+<body>
+  <h1>Opening Obsidian…</h1>
+  <p>If nothing happens, tap the button below.</p>
+  <p><a id="open" class="button" href="#">Open in Obsidian</a></p>
+  <p id="details"></p>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const vault = params.get('vault') || 'Golden Brain';
+    const file = params.get('file') || '';
+    const path = params.get('path') || file;
+    const uri = `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(path)}`;
+
+    const open = document.getElementById('open');
+    open.href = uri;
+
+    document.getElementById('details').innerHTML = path
+      ? `Target: <code>${path.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</code>`
+      : 'Missing <code>?file=...</code> parameter.';
+
+    if (path) {
+      setTimeout(() => { location.href = uri; }, 150);
+    }
+  </script>
+</body>
+</html>
